@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" placeholder="Password" id="password">
+    <button onclick="onValidatePassword()">Validate Password</button>
+    <p id="result">Passwor result</p>
+
+    <br>
+
+    <div>
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <select id="operation">
+            <option value="">Select Operation</option>
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (*)</option>
+            <option value="divide">Division (/)</option>
+            <option value="modulo">Modulo (%)</option>
+            <option value="power">Power (**)</option>
+        </select>
+
+        <button onclick="onCalculate()">Calculate</button>
+
+        <p id="result"></p>
+    </div>
+    <br>
+
+    <input type="text" placeholder="fullName" id="fullName">
+    <p id="email">email result</p>
+    <button onclick="formatEmail()">Email formatter</button>
+    <br>
+
+    <textarea name="" id="textArea" style="width: 200px; height: 200px;"></textarea>
+    <button onclick="ontextAnalysis()">Text analysys</button>
+
+    <table id="resultTable" style="display:none">
+        <thead>
+            <tr>
+                <th>Analysis</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody id="resultBody">
+
+        </tbody>
+    </table>
+
+    <textarea name="" id="txtArea1" id="" style="width: 100px; height: 100px;"></textarea>
+    <button onclick="toUpperCase()">toUpperCase</button>
+
+    <button onclick="button1Click()">Button 1</button>
+    <button onclick="button2Click()">Button 2</button>
+    <p id="result12"></p>
+
+    <!-- <script>
+
+
+
+        // Task 1
+
+        function firstFunction() {
+            console.log('This is my first function')
+        }
+        firstFunction()
+
+        // Task 2
+
+        function square(num) {
+            return num * num
+        }
+        console.log(square(3));
+
+        // Task 3
+
+        function Addition(num1, num2, num3, num4) {
+            var result = num1 + num2 + num3 + num4
+            return result
+        }
+        console.log(Addition(2, 3, 4, 5))
+
+        // Task 4
+
+
+        function onValidatePassword() {
+
+            let password = document.getElementById("password").value;
+
+            let response = onPasswordValidation(password);
+
+            console.log(response);
+
+            let result = document.getElementById("result");
+
+            result.innerText = response.message;
+
+            if (response.isValid) {
+                result.style.color = "green";
+            }
+            else {
+                result.style.color = "red";
+            }
+            // let password = document.getElementById("password").value;
+            // let hasLength = password.length >= 8
+            // let hasUpperCase = /[A-Z]/.test(password)
+            // let hasNumber = /[0-9]/.test(password)
+            // let hasSpecialCharacters = /[@#$%]/.test(password)
+
+            // let isValid = hasLength && hasUpperCase && hasNumber && hasSpecialCharacters
+
+            // let result = document.getElementById("result");
+
+
+            // if (!isValid) {
+            //     result.innerText = "Password strength: Weak"
+            //     result.style.color = "red";
+            // }
+            // else if (isValid && password.length >= 12) {
+            //     result.innerText = "Password strength: Strong"
+            //     result.style.color = "green";
+            // } else {
+            //     result.innerText = "Password strength: Good"
+            //     result.style.color = "green";
+            // }
+        }
+        function onPasswordValidation(password) {
+            let hasLength = password.length >= 8
+            let hasUpperCase = /[A-Z]/.test(password)
+            let hasNumber = /[0-9]/.test(password)
+            let hasSpecialCharacters = /[@#$%]/.test(password)
+
+            let isValid = hasLength && hasUpperCase && hasNumber && hasSpecialCharacters
+
+            if (!isValid) {
+                return {
+                    isValid: false,
+                    message: "Password strength: Weak"
+                };
+            }
+            else if (password.length >= 12) {
+                return {
+                    isValid: true,
+                    message: "Password strength: Strong"
+                };
+
+            }
+            else {
+                return {
+                    isValid: true,
+                    message: "Password strength: Good"
+                };
+            }
+        }
+
+        // Task 5
+        function formatEmail() {
+
+            let fullName = document.getElementById("fullName").value
+            let fullFormat = fullName.toLowerCase().replaceAll(" ", ".");
+            let email = fullFormat + "@ThoughtFocus.com"
+            document.getElementById("email").innerText = email
+        }
+
+        // Task 6
+
+        function onCalculate() {
+
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let operation = document.getElementById("operation").value;
+
+            let result = calculate(num1, num2, operation);
+
+            alert("Calculation Result: " + result);
+
+            document.getElementById("result").innerText =
+                "Result: " + result;
+        }
+        function calculate(num1, num2, operation) {
+
+            switch (operation) {
+
+                case "add":
+                    return num1 + num2;
+
+                case "subtract":
+                    return num1 - num2;
+
+                case "multiply":
+                    return num1 * num2;
+
+                case "divide":
+                    if (num2 === 0) {
+                        return "Error: Cannot divide by zero";
+                    }
+                    return num1 / num2;
+
+                case "modulo":
+                    if (num2 === 0) {
+                        return "Error: Cannot perform modulo by zero";
+                    }
+                    return num1 % num2;
+
+                case "power":
+                    return num1 ** num2;
+
+                default:
+                    return "Invalid operation selected";
+            }
+        }
+
+        // Task 67
+
+        function ontextAnalysis() {
+
+            debugger
+            var text = document.getElementById("textArea").value
+
+            var totalCharIncludingSpaces = text.length
+            var totalCharexcludingSpaces = text.replaceAll(" ", "").length
+
+            // Total words
+            let words = text.trim() === ""
+                ? 0
+                : text.trim().split(/\s+/).length;
+
+            // Total sentences
+            let sentences = text.trim() === ""
+                ? 0
+                : text.split(/[.!?]+/).filter(s => s.trim() !== "").length;
+
+
+            // Most repeated character
+            let charCount = {};
+
+            for (let char of text.replace(/\s/g, "").toLowerCase()) {
+
+                if (charCount[char]) {
+                    charCount[char]++;
+                } else {
+                    charCount[char] = 1;
+                }
+            }
+
+            let mostRepeatedCharacter = "None";
+            let maxCount = 0;
+
+            for (let char in charCount) {
+
+                if (charCount[char] > maxCount) {
+                    maxCount = charCount[char];
+                    mostRepeatedCharacter = char;
+                }
+            }
+
+            let result = {
+                
+                totalCharacters: totalCharIncludingSpaces,
+                charactersWithoutSpaces: totalCharexcludingSpaces,
+                totalWords: words,
+                totalSentences: sentences,
+                mostRepeatedCharacter: mostRepeatedCharacter
+                    + (maxCount > 0 ? " (" + maxCount + " times)" : "")
+            };
+
+
+            let resultBody = document.getElementById("resultBody");
+
+            resultBody.innerHTML = "";
+            for (let key in result) {
+
+                resultBody.innerHTML += `
+                    <tr>
+                        <td>${key}</td>
+                        <td>${result[key]}</td>
+                    </tr>
+                `;
+            }
+            document.getElementById("resultTable").style.display = "table";
+
+        }
+    </script> -->
+
+
+    <script>
+        // Advanced TaskS
+        // task 1
+        function example(name) {
+            var convertedName = name[0].toUpperCase() + name.slice(1)
+            console.log(convertedName);
+
+        }
+        example("venkatesh")
+
+        // task 2
+        function toUpperCase() {
+            let text = document.getElementById('txtArea1').value
+            let textArr = text.trim().split(/\s+/)
+            // let textArr = text.split(" ")
+            let upperText = ""
+            for (txt of textArr) {
+                upperText = upperText + txt[0].toUpperCase() + txt.slice(1) + " "
+            }
+            console.log(upperText);
+
+        }
+
+        // Task 3
+        function testFun(...numbers) {
+            let sum = 0
+            for (num of numbers) {
+                sum = sum + num
+            }
+            return sum
+        }
+        console.log(testFun(2, 3));
+        console.log(testFun(2, 3, 4));
+        console.log(testFun(2, 3, 4, 5));
+        console.log(testFun(2, 3, 4, 5, 6));
+
+        // Task 4
+
+        let button1Count = 0;
+        let button2Count = 0;
+
+        function button1Click() {
+            button1Count = button1Count + 1
+            displayCount()
+        }
+        function button2Click() {
+            button2Count = button2Count + 1
+            displayCount()
+        }
+        function displayCount() {
+            document.getElementById("result12").innerHTML = "Button 1 clicked " + button1Count + " times" + "<br> Button 2 clicked : " + button2Count + " times"
+        }
+
+        // Task 5
+
+        function testFun2(anyParam) {
+            if (Array.isArray(anyParam)) {
+                return "array"
+            } else {
+                return typeof anyParam
+            }
+        }
+        console.log(testFun2("Chetan"));  // string
+        console.log(testFun2(12));        // number
+        console.log(testFun2({}));        // object
+        console.log(testFun2([]));        // array
+        console.log(testFun2(true));      // boolean
+        console.log(testFun2(undefined)); // undefined
+        console.log(testFun2(null));      // object
+
+        // Task 6
+
+        function paramcheck(value1, value2) {
+            if (value1 === value2) {
+                console.log("Both values are same");
+                return true
+            } else {
+                console.log("Both values are not same");
+                return false
+            }
+        }
+        console.log(paramcheck("Chetan", "Chetan"))
+        console.log(paramcheck(12, "12"))
+        console.log(paramcheck(12, 12))
+
+        // Task7
+        function checkNumber(value) {
+            if (value.trim && value.trim() === "") {
+                console.log("Value is not a number");
+                return false
+            }
+            else if (!isNaN(Number(value))) {
+                console.log("Value is a number");
+                console.log(!isNaN(Number(value)));
+                return true;
+            }
+            else {
+                console.log("Value is not a number");
+                return false;
+            }
+        }
+
+        console.log(checkNumber("Chetan"));
+        console.log(checkNumber(12));
+        console.log(checkNumber("12"));
+
+        // Task 8
+
+        function checkBothParamsNumbers(value1, value2) {
+            if (typeof value1 === "number" && typeof value2 === "number") {
+                var sum = value1 + value2
+                console.log("Both are numbers so sum : " + sum);
+
+            } else {
+                console.log("Both are not numbers");
+                return "Both are not numbers"
+            }
+        }
+        checkBothParamsNumbers("Chethan", 22)
+        checkBothParamsNumbers(22, 22)
+
+        // Task 9
+
+        function hasParamStringData(value) {
+            if (typeof value === "string") {
+                var strArr = value.split(" ")
+                return strArr
+            } else {
+                return "NO String Found"
+            }
+        }
+        console.log(hasParamStringData("This is my Word"));
+        console.log(hasParamStringData("Welcome to My Channel"));
+        console.log(hasParamStringData(1236441));
+
+        let name = "JavaScript";
+
+        // start – Starting index (included).
+        // end – Ending index (excluded).
+        console.log(name.slice(0, 4));
+        console.log(name.slice(2));
+        // Negative indexing starts counting from the end.
+        console.log(name.slice(-6));//
+        console.log(name.slice(-1));
+        console.log(name.slice(-4));
+
+        let fruits = ["Apple", "Banana", "Mango", "Orange"];
+        let result = fruits.slice(1, 3);
+        console.log(result);
+
+        let email = "venkatesh@gmail.com";
+        let result33 = email.slice(0, email.indexOf("@"));
+        console.log(result33);
+    </script>
+
+</body>
+
+</html>
