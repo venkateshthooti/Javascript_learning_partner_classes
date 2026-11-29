@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM Events</title>
+
+    <style>
+        .row {
+            display: flex;
+            gap: 15px;
+            margin: 15px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: tomato;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        input, select, button {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>1. Mouse Events</h2>
+
+    <div class="row">
+        <button onclick="onBtnClick()">Click Me</button>
+
+        <button ondblclick="onBtnDoubleClick()">Double Click</button>
+
+        <p onclick="onBtnClickme()">Click Paragraph</p>
+
+        <div onclick="onClickOption()" class="box">
+            Div Click
+        </div>
+    </div>
+
+
+    <h2>2. Dropdown Change Event</h2>
+
+    <div class="row">
+        <select id="city" onchange="onCityChange()">
+            <option value="">Select City</option>
+            <option>Nagpur</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+            <option>Hyderabad</option>
+            <option>Bangalore</option>
+        </select>
+
+        <p id="cityResult"></p>
+    </div>
+
+
+    <h2>3. Input Events</h2>
+
+    <div class="row">
+
+        <input type="text"
+            placeholder="On Change"
+            onchange="onTextChange()">
+
+        <input type="text"
+            placeholder="On Input"
+            oninput="onInputChange(this)">
+
+        <input type="text"
+            placeholder="On Focus / Blur"
+            onfocus="onActive()"
+            onblur="onLeft()">
+
+        <p id="inputResult"></p>
+
+    </div>
+
+
+    <h2>4. Keyboard Events</h2>
+
+    <div class="row">
+
+        <input type="text"
+            placeholder="Press any key"
+            onkeydown="onKeyDown(event)"
+            onkeyup="onKeyUp(event)">
+
+    </div>
+
+
+    <h2>5. Copy, Cut and Paste</h2>
+
+    <div class="row">
+
+        <input type="text"
+            placeholder="Copy something"
+            oncopy="onCopy()"
+            oncut="onCut()"
+            onpaste="onPaste()">
+
+    </div>
+
+
+    <h2>6. Mouse Enter and Leave</h2>
+
+    <div class="row">
+
+        <div class="box"
+            onmouseenter="onMousein()"
+            onmouseleave="onMouseLeaveDiv()">
+            Hover Me
+        </div>
+
+        <div class="box"
+            onmousedown="onMouseDown()"
+            onmouseup="onMouseUp()">
+            Mouse Down / Up
+        </div>
+
+        <div class="box"
+            onmousemove="onMouseMove()">
+            Mouse Move
+        </div>
+
+    </div>
+
+
+    <h2>7. Checkbox and Radio Events</h2>
+
+    <div class="row">
+
+        <label>
+            <input type="checkbox"
+                onchange="onCheckboxChange(this)">
+            Accept Terms
+        </label>
+
+        <label>
+            <input type="radio"
+                name="gender"
+                value="Male"
+                onchange="onGenderChange(this)">
+            Male
+        </label>
+
+        <label>
+            <input type="radio"
+                name="gender"
+                value="Female"
+                onchange="onGenderChange(this)">
+            Female
+        </label>
+
+        <p id="checkResult"></p>
+
+    </div>
+
+
+    <h2>8. Form Submit Event</h2>
+
+    <form onsubmit="onFormSubmit(event)">
+
+        <input type="text"
+            id="studentName"
+            placeholder="Enter Student Name"
+            required>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="formResult"></p>
+
+
+    <h2>9. Page Scroll Event</h2>
+
+    <p>Scroll the entire page to check the console.</p>
+
+
+    <h2>10. Div Scroll Event</h2>
+
+    <div style="width:300px;height:200px;background:lightblue;overflow-y:auto;"
+        onscroll="onDivScroll()">
+
+        <div style="height:600px;background:orange;padding:10px;">
+            Scroll inside this div
+        </div>
+
+    </div>
+
+
+    <h2>11. Window Resize Event</h2>
+
+    <p id="resizeResult"></p>
+
+
+    <h2>12. Prevent Default Example</h2>
+
+    <a href="https://www.google.com"
+        onclick="onLinkClick(event)">
+        Click Google
+    </a>
+
+
+    <script>
+
+        // 1. Click Events
+
+        function onBtnClick() {
+            console.log("Button Clicked");
+        }
+
+        function onBtnDoubleClick() {
+            console.log("Button Double Clicked");
+        }
+
+        function onBtnClickme() {
+            console.log("Paragraph Clicked");
+        }
+
+        function onClickOption() {
+            console.log("Div Clicked");
+        }
+
+
+        // 2. Dropdown Change
+
+        function onCityChange() {
+            var city = document.getElementById("city").value;
+
+            document.getElementById("cityResult").innerText =
+                "Selected City: " + city;
+
+            console.log("City Changed:", city);
+        }
+
+
+        // 3. Input Events
+
+        function onTextChange() {
+            console.log("Input value changed");
+        }
+
+        function onInputChange(input) {
+            console.log("Typing:", input.value);
+
+            document.getElementById("inputResult").innerText =
+                input.value;
+        }
+
+        function onActive() {
+            console.log("Input Focused");
+        }
+
+        function onLeft() {
+            console.log("Input Lost Focus");
+        }
+
+
+        // 4. Keyboard Events
+
+        function onKeyDown(event) {
+            console.log("Key Down:", event.key);
+        }
+
+        function onKeyUp(event) {
+            console.log("Key Up:", event.key);
+        }
+
+
+        // 5. Copy, Cut, Paste
+
+        function onCopy() {
+            console.log("Text Copied");
+        }
+
+        function onCut() {
+            console.log("Text Cut");
+        }
+
+        function onPaste() {
+            console.log("Text Pasted");
+        }
+
+
+        // 6. Mouse Events
+
+        function onMousein() {
+            console.log("Pointer Entered");
+        }
+
+        function onMouseLeaveDiv() {
+            console.log("Pointer Left");
+        }
+
+        function onMouseDown() {
+            console.log("Mouse Button Pressed");
+        }
+
+        function onMouseUp() {
+            console.log("Mouse Button Released");
+        }
+
+        function onMouseMove() {
+            console.log("Mouse Moving");
+        }
+
+
+        // 7. Checkbox and Radio
+
+        function onCheckboxChange(input) {
+            console.log("Checkbox:", input.checked);
+        }
+
+        function onGenderChange(input) {
+            console.log("Selected Gender:", input.value);
+        }
+
+
+        // 8. Form Submit
+
+        function onFormSubmit(event) {
+            event.preventDefault();
+
+            var name = document.getElementById("studentName").value;
+
+            document.getElementById("formResult").innerText =
+                "Welcome " + name;
+
+            console.log("Form Submitted:", name);
+        }
+
+
+        // 9. Page Scroll
+
+        function onPageScroll() {
+            console.log("Page Scrolled");
+        }
+
+        window.addEventListener("scroll", onPageScroll);
+
+
+        // 10. Div Scroll
+
+        function onDivScroll() {
+            console.log("Div Scrolled");
+        }
+
+
+        // 11. Window Resize
+
+        window.addEventListener("resize", function() {
+
+            document.getElementById("resizeResult").innerText =
+                "Window Width: " + window.innerWidth;
+
+        });
+
+
+        // 12. Prevent Default
+
+        function onLinkClick(event) {
+            event.preventDefault();
+
+            console.log("Default navigation prevented");
+        }
+
+    </script>
+
+</body>
+</html>
