@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bullseye {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: gray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .innerCircle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .center {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: gray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-3">
+            <input type="text" placeholder=" Enter product" id="txtProductName">
+        </div>
+        <div class="col-3">
+            <input type="text" placeholder=" Enter product" id="txtProductName">
+        </div>
+        <div class="col-6">
+            <button onclick="readProducts()">Read product</button>
+        </div>
+        <br>
+
+        <div class="col-3">
+            <select name="" id="ddCity">
+                <option value="Pune">Pune</option>
+                <option value="Bnglore">Bnglore</option>
+                <option value="Hyd">Hyd</option>
+            </select>
+        </div>
+
+        <div class="col-3">
+            <input type="text" placeholder="Set city" id="setCity">
+            <button onclick="onSetCity()">Set city</button>
+            <button onclick="readCity()">Read City</button>
+        </div>
+        <div class="col-1">
+            <input type="checkbox" id="txtChkValue">
+        </div>
+        <div class="col-3">
+            <button onclick="getCheckboxValue()">get check box value</button>
+            <button onclick="setCheckBoxValue()">set check box value</button>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <div class="col-3">
+                <p id="para">I am paragraph</p>
+            </div>
+
+            <div class="col-3">
+                <button onclick="getParagrapghText()">Read Paragraph</button>
+            </div>
+            <div class="col-3">
+                <div id="myDiv">
+                    <p>sample para</p>
+                    <span>My sapn</span>
+                    <label for="">My label</label>
+                    <input type="text">
+                </div>
+            </div>
+            <div class="col-3" id="mycopyDiv">
+
+            </div>
+
+
+            <div class="col-3">
+                <button onclick="readMyDiv()">read div</button>
+                <button onclick="onSetInnerTags()">set iInner html </button>
+            </div>
+        </div>
+
+
+        <hr>
+        <div class="row">
+            <div class="col-3">
+                <input type="text" id="txtInput1" placeholder="number 1">
+            </div>
+            <div class="col-3">
+                <button onclick="oncopyPaste()">Copy paste</button>
+            </div>
+            <div class="col-3">
+                <input type="text" id="txtInput2" placeholder="number 2">
+            </div>
+            <div class="col-2">
+                <span id="innerTxtSpan"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function onSetInnerTags() {
+            let htmlTags = document.getElementById("myDiv").innerHTML
+            debugger
+            document.getElementById("mycopyDiv").innerHTML = htmlTags
+        }
+        function setCheckBoxValue() {
+            let chkValue1 = document.getElementById("txtChkValue").checked
+            document.getElementById("txtChkValue").checked = !chkValue1
+        }
+        function onSetCity() {
+            let setCityVal = document.getElementById("setCity").value
+            document.getElementById("ddCity").value = setCityVal
+        }
+        function oncopyPaste() {
+            let txtValue1 = document.getElementById("txtInput1").value
+            document.getElementById("txtInput2").value = txtValue1.toUpperCase()
+            document.getElementById("innerTxtSpan").innerText = txtValue1
+        }
+        function readMyDiv() {
+            let myDivValue = document.getElementById("myDiv").innerText
+            console.log(myDivValue);
+            let myDivInnerHtml = document.getElementById("myDiv").innerHTML
+            console.log(myDivInnerHtml);
+
+
+        }
+        function getParagrapghText() {
+            let paraValue = document.getElementById("para").value
+            console.log("Paragrapgh value : " + paraValue);
+            let paraValue1 = document.getElementById("para").innerText
+            console.log("Paragrapgh value : " + paraValue1);
+
+        }
+        function getCheckboxValue() {
+            let txtValue = document.getElementById("txtChkValue").value
+            console.log("chekck box value :  " + txtValue)
+            let txtValue1 = document.getElementById("txtChkValue").checked
+            console.log("chekck box value :  " + txtValue1)
+        }
+
+        function readCity() {
+            let ddCity = document.getElementById("ddCity").value
+            alert("dd city is : " + ddCity)
+        }
+        function readProducts() {
+            const productName = document.getElementById("txtProductName").value
+            alert("Product name : " + productName)
+            console.log("fucntion executed");
+
+        }
+    </script>
+
+    <br>
+    <br>
+    <br>
+    <br>
+
+    Below one is Blue eye ..it is for interview
+    <div class="bullseye" id="bullseye">
+        <div class="circle">
+            <div class="innerCircle">
+                <div class="center">
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
