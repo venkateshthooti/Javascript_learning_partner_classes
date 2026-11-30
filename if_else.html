@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-3">
+            <div class="p-3 bg-success" id="div11">
+                Div 11
+            </div>
+        </div>
+        <div class="col-3">
+            <input type="number" placeholder="enter number" id="inputValue">
+            <button onclick="onCheck()"> check even or odd </button>
+            <br>
+            <span id="result"></span>
+        </div>
+        <div class="col-3">
+            <input type="text" onchange="checkOfferCode()" placeholder="Enter offer code and click out side   " id="txtOfferCode">
+            <br>
+            <p id="txtOffer"></p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <button onclick="onToggle()">Toggle ! click me</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <script>
+        function checkOfferCode() {
+            const offerCode = document.getElementById("txtOfferCode").value
+            if (offerCode == "Bus30") {
+                document.getElementById("txtOffer").innerText = "20% off on your ticket"
+            }
+            else if (offerCode == "Bus50") {
+                document.getElementById("txtOffer").innerText = "30% off on your ticket, for new customer"
+            }
+            else if (offerCode == "Bus100") {
+                document.getElementById("txtOffer").innerText = "100 cash back to your wallet"
+            }else{
+                document.getElementById("txtOffer").innerText = "Invalid offer code entered"
+            }
+            // switch (offerCode) {
+            //     case "Bus30":
+            //         document.getElementById("txtOffer").innerText = "20% off on your ticket"
+            //         break
+            //     case "Bus50":
+            //         document.getElementById("txtOffer").innerText = "30% off on your ticket, for new customer"
+            //         break
+            //     case "Bus100":
+            //         document.getElementById("txtOffer").innerText = "100 cash back to your wallet"
+            //         break
+            //     default:
+            //         document.getElementById("txtOffer").innerText = "Invalid offer code entered"
+            //         break
+            // }
+        }
+        function onCheck() {
+            let enteredvalue = document.getElementById("inputValue").value
+            if (enteredvalue % 2 == 0) {
+                document.getElementById("result").innerText = "Number is even"
+            } else {
+                document.getElementById("result").innerText = "Number is odd"
+            }
+        }
+
+        var isDivVisible = true
+        function onToggle() {
+            isDivVisible = !isDivVisible
+
+            let divClsList = document.getElementById("div11")
+            if (isDivVisible == true) {
+                divClsList.style.display = "block"
+                // isCircle = false;
+
+            } else {
+                divClsList.style.display = "none"
+                // isCircle = true;
+            }
+        }
+
+
+
+
+        // var isActive=true
+        // if(isActive==true){
+        //     alert("student is active")
+        // }else{
+        // alert("student is not active")
+        // }
+    </script>
+</body>
+
+</html>
