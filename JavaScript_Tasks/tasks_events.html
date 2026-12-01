@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 150px;
+            border: 1px solid #ccc;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .red {
+            accent-color: red;
+        }
+
+        .green {
+            accent-color: green;
+        }
+
+        .blue {
+            accent-color: blue;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            box-sizing: border-box;
+            resize: none;
+        }
+
+        .counter {
+            font-weight: bold;
+        }
+
+        .green {
+            color: green;
+        }
+
+        .yellow {
+            color: orange;
+        }
+
+        .red {
+            color: red;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .progress {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: green;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        #suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #suggestions li {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        #suggestions li:hover {
+            background-color: #f0f0f0;
+        }
+
+        mark {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        #loading {
+            color: blue;
+            margin-top: 10px;
+        }
+
+        #noResults {
+            color: red;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid mt-3">
+        <div class="row">
+
+            <!-- Task 1 -->
+
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 1 (Click Event)</h3>
+
+                    <ul>
+                        <li>
+                            Create one button Click Me.
+                        </li>
+
+                        <li>
+                            On clicking the button showcase an alert
+                            with text <b>Hello Javascript</b>.
+                        </li>
+                    </ul>
+
+                    <div class="text-center mt-5">
+                        <button class="btn btn-primary btn-lg" onclick="onClickMe()">
+                            Click Me
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 2 (onblur Event or onchange)</h3>
+
+                    <ul>
+                        <li>
+                            Take three textboxes.
+                        </li>
+
+                        <li>
+                            Do multiplication of textbox 1 and 2 and store the result in textbox 3.
+                        </li>
+                    </ul>
+                    <input type="number" id="num1" placeholder="number 1">
+                    <input type="number" id="num2" placeholder="number 2">
+                    <input type="number" id="result" placeholder="result">
+
+
+                    <div class="text-center mt-5">
+                        <button class="btn btn-primary btn-lg" onclick="onMulti()">
+                            Multiplication
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 3 (Keydown Event)</h3>
+
+                    <ul>
+                        <li>
+                            Take a one textbox and apply Keydown event in that textbox
+                        </li>
+
+                        <li>
+                            On the click on textbox you have to showcase alert box and show the message (You have
+                            pressed a key inside text input!)
+                        </li>
+                    </ul>
+                    <input type="text" id="value1" placeholder="Enter value" onkeydown="onKeydown()">
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 4 (Change Event)</h3>
+
+                    <ul>
+                        <li>
+                            Create a dropdown with options of fruits
+                        </li>
+
+                        <li>
+                            add on change event and show selected value in strong tag
+                        </li>
+                    </ul>
+                    <select class="form-select w-75" name="" id="fruits" onchange="onselectedFriut()">
+                        <option value="" selected disabled>Select Fruit</option>
+                        <option value="Mango">Mango</option>
+                        <option value="Papaya">Papaya</option>
+                        <option value="Orange">Orange</option>
+                        <option value="Water melon">Water melon</option>
+
+                    </select>
+                    <strong id="result1"></strong>
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 5 (Calculator)</h3>
+
+                    <input type="number" class="form-control" placeholder="Number 1" id="num11">
+                    <input type="number" class="form-control" placeholder="Number 2" id="num22">
+
+                    <div class="row g-2">
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-success w-100" onclick="onAddition()">+</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-danger w-100" onclick="onSubtraction()">-</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-primary w-100" onclick="onMultiplication()">*</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-warning w-100" onclick="onDivision()">/</button>
+                        </div>
+
+                    </div>
+                    <input type="text" class="form-control" disabled placeholder="Result" id="result111">
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 6 (Click Event)</h3>
+
+                    <ul>
+                        <li>
+                            Take a three button click on button and show one alert
+                        </li>
+                    </ul>
+                    <button class="btn btn-info" onclick="showAlert('Button 1')">Button 1</button>
+                    <button class="btn btn-info" onclick="showAlert('Button 2')">Button 2</button>
+                    <button class="btn btn-info" onclick="showAlert('Button 3')">Button 3</button>
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">Task 7 (Address Generator)</h3>
+                    <input type="text" class="form-control" placeholder="Plot no" id="plotNo">
+                    <input type="text" class="form-control" placeholder="city" id="city">
+                    <input type="text" class="form-control" placeholder="State" id="State">
+                    <input type="text" class="form-control" placeholder="Pin" id="Pin">
+                    <button class="btn btn-success" onclick="getFullAddress()">click to get me full address</button>
+                    <br> <span id="result22"></span>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    Advanced Tasks
+    <hr>
+    <div class="container-fluid mt-3">
+        <div class="row">
+
+            <!-- Task 1 -->
+
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+                    <h5 class="text-primary">Task 1 (Click Event)</h5>
+
+                    <ul>
+                        <li>
+                            Create one button Enable Count.
+                        </li>
+
+                        <li>
+                            Create one more button to Record Counts.
+                        </li>
+                        <li>On clicking the Record Count button, we need to count how many times the user has clicked
+                            the button, but only when Enable Count is clicked.</li>
+                    </ul>
+                    <button class="btn btn-info" onclick="onEnableCount()">Enable count</button>
+                    <button class="btn btn-info" onclick="onRecordCount()">Record Count</button>
+                    <br><span id="countDisplay" style="display: none;">
+                        <strong id="countResult">0</strong>
+                        Times Clicked
+                    </span>
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+
+                <div class="card-body">
+                    <h5 class="text-primary">Task 2</h5>
+
+                    <ul>
+                        <li>
+                            Create Unique Customer Id
+                        </li>
+
+                        <li>
+                            Create 4 Text fields to Enter First Name, Middle Name, Last Name, and Mobile No of Customer
+                        </li>
+                        <li>Create a button Generate Unique Id</li>
+                        <li>
+                            Unique Id => current Date day + First 2 Letters of First Name + Last 2 Letters of Last Name
+                            + Last 4 Digits of Mobile No - separated by -
+                        </li>
+                        <li>
+                            On Change of each textbox, Unique Id should be created and displayed in a <p> tag below
+                        </li>
+                    </ul>
+                    <input type="text" class="form-control" placeholder="First name" id="fName"
+                        oninput="onUnquePassword()">
+                    <input type="text" class="form-control" placeholder="middle name" id="mName">
+                    <input type="text" class="form-control" placeholder="Last name" id="lName"
+                        oninput="onUnquePassword()">
+                    <input type="text" class="form-control" placeholder="Mobile no" id="Mobile"
+                        oninput="onUnquePassword()">
+
+                    <span><strong id="uniquePass"></strong></span>
+                    <br>
+                    <button class="btn btn-info">Generate Unique Id</button>
+
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task 3</h5>
+                    <ul>
+                        <li>
+                            create a varibel store current date into it
+                        </li>
+
+                        <li>
+                            Add 2 Months into that day & add 6 days into date..then print new Date in <p> Tag
+                        </li>
+
+                    </ul>
+                    <span><strong id="dateResult"></strong></span>
+
+                    <button class="btn btn-info" onclick="dateFunctionality()">Generate custom date</button>
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task 4</h5>
+                    <ul>
+                        <li>
+                            Create a Object to store Employee Details - name, id, city, state etc
+                        </li>
+
+                        <li>
+                            we need to print keys we have in object - in <ULll> - <Liii> tag
+                        </li>
+
+                    </ul>
+                    <ul id="empKeys">
+
+                    </ul>
+                    <button class="btn btn-info" onclick="empObjKeys()">Print emp obj keys</button>
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task - Real-time Form Validation</h5>
+                    <ul>
+                        <li>
+                            Create form with fields: email, phone, password, confirm password
+                        </li>
+
+                        <li>
+                            On each onchange/blur event:
+                            Email: validate format, show valid/invalid icon
+                            Phone: validate 10 digits only, show count/validation
+                            Password: show strength indicator (Weak/Good/Strong)
+                            Compare passwords, show match status
+                        </li>
+                        <li>
+                            Enable "Submit" button only when all fields are valid
+                        </li>
+                    </ul>
+                    <input type="text" class="form-control" placeholder="email" id="email" onchange="validateEmail()">
+                    <p id="emailStatus" class="status"></p>
+                    <input type="text" class="form-control" placeholder="phone" id="phone" maxlength="10"
+                        oninput="validatePhone()">
+                    <p id="phoneStatus" class="status"></p>
+                    <input type="text" class="form-control" placeholder="password" id="password"
+                        onchange="validatePassword()">
+                    <p id="passwordStatus" class="status"></p>
+                    <input type="text" class="form-control" placeholder="confirmPassword" id="confirmPassword"
+                        onchange="validateConfirmPassword()">
+                    <p id="confirmStatus" class="status"></p>
+
+                    <button class="btn btn-info" id="submitBtn" disabled>Submit</button>
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task - RGB Color Picker</h5>
+                    <ul>
+                        <li>
+                            Create 3 sliders for Red, Green, Blue (0-255)
+                        </li>
+
+                        <li>
+                            On oninput event:
+                            Update preview div background with RGB color
+                            Display RGB values in real-time
+                            Show hex code equivalent
+                            Show color name (if common color)
+                        </li>
+                        <li>
+                            Add "Copy Color Code" button that copies hex code
+                        </li>
+                    </ul>
+
+                    <!-- RED SLIDER -->
+                    <label>Red: <span id="redValue">255</span></label>
+                    <input type="range" id="red" class="red" min="0" max="255" value="255" oninput="changeColor()">
+
+                    <!-- GREEN SLIDER -->
+                    <label>Green: <span id="greenValue">0</span></label>
+                    <input type="range" id="green" class="green" min="0" max="255" value="0" oninput="changeColor()">
+
+                    <!-- BLUE SLIDER -->
+                    <label>Blue: <span id="blueValue">0</span></label>
+                    <input type="range" id="blue" class="blue" min="0" max="255" value="0" oninput="changeColor()">
+
+
+                    <!-- COLOR PREVIEW -->
+                    <div id="colorPreview" class="color-preview" style="background-color: rgb(255, 0, 0)">
+                    </div>
+
+
+                    <!-- RGB VALUE -->
+                    <p>RGB: <span id="rgbCode">rgb(255, 0, 0)</span></p>
+
+                    <!-- HEX CODE -->
+                    <p>HEX: <span id="hexCode">#FF0000</span></p>
+
+                    <!-- COLOR NAME -->
+                    <p>Color Name: <span id="colorName">Red</span></p>
+
+                    <!-- COPY BUTTON -->
+                    <button onclick="copyColorCode()">Copy Color Code</button>
+
+                    <p id="copyStatus"></p>
+
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task - Advanced Character Counter</h5>
+                    <ul>
+                        <li>
+                            Create textarea with character limit (100 chars)
+                        </li>
+                        <li>
+                            On onkeyup event:
+                            Count characters remaining
+                            Count words
+                            Count sentences
+                            Change color based on usage: Green (0-50%), Yellow (50-80%), Red (80-100%)
+                        </li>
+                        <li>
+                            Display statistics below textarea in real-time
+                        </li>
+                        <li>
+                            Add button to clear and reset counter
+                        </li>
+                    </ul>
+
+                    <textarea id="userText" maxlength="100" placeholder="Start typing here..." onkeyup="analyzeText()">
+        </textarea>
+
+                    <p id="charCount" class="counter green">
+                        100 characters remaining
+                    </p>
+
+                    <div class="progress">
+                        <div id="progressBar"></div>
+                    </div>
+
+                    <hr>
+
+                    <h3>Text Statistics</h3>
+                    <p>Total Characters: <span id="totalChars">0</span></p>
+                    <p>Remaining Characters: <span id="remainingChars">100</span></p>
+                    <p>Word Count: <span id="wordCount">0</span></p>
+                    <p>Sentence Count: <span id="sentenceCount">0</span></p>
+                    <button onclick="clearText()">Clear</button>
+
+
+                </div>
+            </div>
+            <div class="col-4 card bg-light h-100">
+                <div class="card-body">
+                    <h5 class="text-primary">Task - Live Search with Suggestions</h5>
+                    <ul>
+                        <li>
+                            Create array of cities/countries
+                        </li>
+                        <li>
+                            Create search textbox with oninput event
+                        </li>
+                        <li>
+                            As user types:
+                            Filter matching suggestions
+                            Display top 5 suggestions in dropdown
+                            Highlight matching characters
+                            On click, populate selected suggestion
+                        </li>
+                        <li>
+                            Add loading indicator while searching
+                        </li>
+                    </ul>
+                    <h2>City / Country Search</h2>
+
+                    <input type="text" id="searchInput" placeholder="Search city or country..."
+                        oninput="searchSuggestions()" autocomplete="off">
+
+                    <p id="loading" style="display:none">
+                        Loading suggestions...
+                    </p>
+                    <ul id="suggestions"></ul>
+
+                    <p id="noResults"></p>
+                    <p id="selectedValue"></p>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <script>
+        // 1. Array of cities and countries
+
+        var places = [
+            "Hyderabad",
+            "Bangalore",
+            "Chennai",
+            "Mumbai",
+            "Delhi",
+            "Kolkata",
+            "Pune",
+            "Mancherial",
+            "Warangal",
+            "Vijayawada",
+            "India",
+            "Australia",
+            "America",
+            "Canada",
+            "United Kingdom",
+            "Germany",
+            "France",
+            "Japan",
+            "Singapore",
+            "Dubai"
+        ];
+
+
+        var filteredSuggestions = [];
+        var searchTimer;
+
+        function searchSuggestions() {
+
+            var searchText = document.getElementById("searchInput").value.trim();
+            var suggestionList = document.getElementById("suggestions");
+            var loading = document.getElementById("loading");
+            var noResults = document.getElementById("noResults");
+
+            // Clear previous timer
+            clearTimeout(searchTimer);
+
+            suggestionList.innerHTML = "";
+            noResults.innerHTML = "";
+            filteredSuggestions = [];
+
+            // If search is empty
+            if (searchText === "") {
+                loading.style.display = "none";
+                return;
+            } else {
+                // Show loading
+                loading.style.display = "block";
+            }
+
+            // Simulate searching delay
+
+            searchTimer = setTimeout(function () {
+                loading.style.display = "none";
+
+                // Filter matching places , filter method returns new array
+                filteredSuggestions = places.filter(function (place) {
+
+                    return place.toLowerCase().includes(
+                        searchText.toLowerCase()
+                    );
+
+                });
+
+                // Display top 5 suggestions
+                filteredSuggestions = filteredSuggestions.slice(0, 5);
+                if (filteredSuggestions.length === 0) {
+                    noResults.innerHTML = "No results found";
+                } else {
+                    displaySuggestions(searchText);
+                }
+            }, 1000);
+
+        }
+
+        // 3. Display suggestions with highlighted characters
+
+        function displaySuggestions(searchText) {
+
+            var suggestionList = document.getElementById("suggestions");
+            // Escape special regex characters
+            var escapedText = searchText.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                "\\$&"
+            );
+
+            var pattern = new RegExp("(" + escapedText + ")", "gi");
+
+            for (let i = 0; i < filteredSuggestions.length; i++) {
+                var place = filteredSuggestions[i];
+                // Highlight matching characters
+                var highlightedText = place.replace(
+                    pattern,
+                    "<mark>$1</mark>"
+                );
+                suggestionList.innerHTML +=
+                    `<li onclick="selectSuggestion(${i})">
+                        ${highlightedText}
+                    </li>`;
+            }
+
+        }
+        // 4. Select suggestion
+
+        function selectSuggestion(index) {
+
+            var selectedPlace = filteredSuggestions[index];
+            document.getElementById("searchInput").value = selectedPlace;
+            document.getElementById("suggestions").innerHTML = "";
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("noResults").innerHTML = "";
+            document.getElementById("selectedValue").innerHTML = "Selected: " + selectedPlace;
+
+        }
+
+        function analyzeText() {
+            var text = document.getElementById("userText").value;
+            var totalChars = text.length;
+            var remainingChars = 100 - totalChars;
+            document.getElementById("totalChars").innerHTML = totalChars;
+            document.getElementById("remainingChars").innerHTML = remainingChars;
+
+            // Word count
+            var words = text.trim().split(/\s+/);
+            var wordCount = text.trim() === "" ? 0 : words.length;
+            document.getElementById("wordCount").innerHTML = wordCount;
+
+
+            // Sentence count
+            var sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+            var sentenceCount = sentences ? sentences.length : 0;
+            document.getElementById("sentenceCount").innerHTML = sentenceCount;
+
+            debugger
+            // Percentage calculation
+            var percentage = (totalChars / 100) * 100;
+            var charCount = document.getElementById("charCount");
+            var progressBar = document.getElementById("progressBar");
+
+            // Change color based on usage
+            if (percentage <= 50) {
+
+                charCount.className = "counter green";
+                progressBar.style.backgroundColor = "green";
+
+            } else if (percentage <= 80) {
+
+                charCount.className = "counter yellow";
+                progressBar.style.backgroundColor = "orange";
+
+            } else {
+
+                charCount.className = "counter red";
+                progressBar.style.backgroundColor = "red";
+
+            }
+            // Display remaining characters
+            charCount.innerHTML = remainingChars + " characters remaining";
+
+            // Update progress bar
+            progressBar.style.width = percentage + "%";
+            progressBar.innerText = `${percentage} %`
+        }
+
+
+        // Clear and reset
+        function clearText() {
+            document.getElementById("userText").value = "";
+            analyzeText();
+        }
+
+        function changeColor() {
+
+            // Get slider values
+            // debugger
+            var red = Number(document.getElementById("red").value);
+            var green = Number(document.getElementById("green").value);
+            var blue = Number(document.getElementById("blue").value);
+
+
+            // Display individual RGB values
+            document.getElementById("redValue").innerHTML = red;
+            document.getElementById("greenValue").innerHTML = green;
+            document.getElementById("blueValue").innerHTML = blue;
+
+
+            // Generate RGB color
+            var rgb = `rgb(${red}, ${green}, ${blue})`;
+
+
+            // Update preview background
+            document.getElementById("colorPreview").style.backgroundColor = rgb;
+
+
+            // Display RGB code
+            document.getElementById("rgbCode").innerHTML = rgb;
+
+
+            // Convert RGB to HEX
+            // debugger
+            var hex =
+                "#" +
+                red.toString(16).padStart(2, "0") +
+                green.toString(16).padStart(2, "0") +
+                blue.toString(16).padStart(2, "0");
+
+            hex = hex.toUpperCase();
+
+            document.getElementById("hexCode").innerHTML = hex;
+
+
+            // Common color names
+            var colors = {
+                "#FF0000": "Red",
+                "#00FF00": "Lime",
+                "#0000FF": "Blue",
+                "#FFFF00": "Yellow",
+                "#000000": "Black",
+                "#FFFFFF": "White",
+                "#808080": "Gray",
+                "#FFA500": "Orange",
+                "#800080": "Purple",
+                "#FFC0CB": "Pink",
+                "#00FFFF": "Cyan",
+                "#FF00FF": "Magenta"
+            };
+
+
+            var name = colors[hex] || "Custom Color";
+
+            document.getElementById("colorName").innerHTML = name;
+
+        }
+
+
+        // COPY HEX CODE
+        function copyColorCode() {
+
+            var hex = document.getElementById("hexCode").innerHTML;
+
+            navigator.clipboard.writeText(hex)
+                .then(function () {
+                    document.getElementById("copyStatus").innerHTML =
+                        "✔ Color code copied: " + hex;
+                })
+                .catch(function () {
+                    document.getElementById("copyStatus").innerHTML =
+                        "Unable to copy. Please use HTTPS or localhost.";
+                });
+
+        }
+
+        // Initialize color picker
+        changeColor();
+
+
+
+        var emailValid = false;
+        var phoneValid = false;
+        var passwordValid = false;
+        var confirmValid = false;
+
+
+        // 1. EMAIL VALIDATION
+        function validateEmail() {
+
+            var email = document.getElementById("email").value;
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            var status = document.getElementById("emailStatus");
+
+            if (emailPattern.test(email)) {
+
+                status.innerText = "✔ Valid Email";
+                status.className = "status valid";
+                emailValid = true;
+
+            } else {
+
+                status.innerText = "✖ Invalid Email";
+                status.className = "status invalid";
+                emailValid = false;
+            }
+
+            checkFormValidity();
+        }
+
+
+        // 2. PHONE VALIDATION
+        function validatePhone() {
+
+            var phone = document.getElementById("phone").value;
+
+            var status = document.getElementById("phoneStatus");
+
+            status.innerText = phone.length + "/10 digits";
+
+            if (/^\d{10}$/.test(phone)) {
+
+                status.innerText += " ✔ Valid Phone";
+                status.className = "status valid";
+                phoneValid = true;
+
+            } else {
+
+                status.innerText += " ✖ Enter exactly 10 digits";
+                status.className = "status invalid";
+                phoneValid = false;
+            }
+
+            checkFormValidity();
+        }
+
+
+        // 3. PASSWORD STRENGTH
+        function validatePassword() {
+
+            var password = document.getElementById("password").value;
+
+            var status = document.getElementById("passwordStatus");
+
+            var score = 0;
+
+            if (password.length >= 8) {
+                score++;
+            }
+
+            if (/[A-Z]/.test(password)) {
+                score++;
+            }
+
+            if (/[a-z]/.test(password)) {
+                score++;
+            }
+
+            if (/[0-9]/.test(password)) {
+                score++;
+            }
+
+            if (/[^A-Za-z0-9]/.test(password)) {
+                score++;
+            }
+
+
+            if (password.length === 0) {
+
+                status.innerText = "Enter password";
+                status.className = "status";
+
+            } else if (score <= 2) {
+
+                status.innerText = "Weak Password";
+                status.className = "status invalid";
+
+            } else if (score <= 3) {
+
+                status.innerText = "Good Password";
+                status.className = "status valid";
+
+            } else {
+
+                status.innerText = "Strong Password";
+                status.className = "status valid";
+            }
+
+
+            // Password must be at least Good
+            passwordValid = password.length >= 8 && score >= 3;
+
+            // Recheck confirm password when password changes
+            validateConfirmPassword();
+
+            checkFormValidity();
+        }
+
+
+        // 4. CONFIRM PASSWORD
+        function validateConfirmPassword() {
+
+            var password = document.getElementById("password").value;
+
+            var confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            var status = document.getElementById("confirmStatus");
+
+            if (confirmPassword === "") {
+
+                status.innerText = "Please confirm password";
+                status.className = "status";
+
+                confirmValid = false;
+
+            } else if (password === confirmPassword) {
+
+                status.innerText = "✔ Password Matched";
+                status.className = "status valid";
+
+                confirmValid = true;
+
+            } else {
+
+                status.innerText = "✖ Password Not Matched";
+                status.className = "status invalid";
+
+                confirmValid = false;
+            }
+
+            checkFormValidity();
+        }
+
+
+        // 5. CHECK ALL FIELDS
+        function checkFormValidity() {
+
+            var submitBtn = document.getElementById("submitBtn");
+
+            if (
+                emailValid &&
+                phoneValid &&
+                passwordValid &&
+                confirmValid
+            ) {
+
+                submitBtn.disabled = false;
+
+            } else {
+
+                submitBtn.disabled = true;
+            }
+        }
+
+
+        // 6. SUBMIT FORM
+        function submitForm() {
+
+            alert("Form submitted successfully!");
+
+        }
+
+        var emoObj = {
+            empName: "Venkatesh",
+            empId: 11,
+            empSal: 25000,
+            city: "macnherial",
+            state: "Telangana"
+
+        }
+        function empObjKeys() {
+            var emoObj = {
+                empName: "Venkatesh",
+                empId: 11,
+                empSal: 25000,
+                city: "macnherial",
+                state: "Telangana"
+            }
+
+            var result = "";
+            for (let emp in emoObj) {
+                result += `<li>${emp}</li>`;
+            }
+            document.getElementById("empKeys").innerHTML = result;
+
+
+            // var employee = {
+            //     name: "Venkatesh",
+            //     id: 101,
+            //     city: "Hyderabad",
+            //     state: "Telangana",
+            //     designation: "Angular Developer",
+            //     salary: 50000
+            // };
+            // // Get all keys from object
+            // var keys = Object.keys(employee);
+
+            // var result = "";
+
+            // for (var i = 0; i < keys.length; i++) {
+            //     result += `<li>${keys[i]}</li>`;
+            // }
+
+            // // Display inside UL
+            // document.getElementById("employeeKeys").innerHTML = result;
+
+        }
+
+        function dateFunctionality() {
+            // debugger
+            let currentDate = new Date()
+
+            currentDate.setMonth(currentDate.getMonth() + 2)
+            currentDate.setDate(currentDate.getDate() + 6)
+            var formattedDate = currentDate.toLocaleDateString('en-GB');
+
+            document.getElementById("dateResult").innerText = formattedDate
+
+        }
+        function onUnquePassword() {
+            let date = new Date()
+            let todayDate = date.getDate()
+            // debugger
+
+            let fname = document.getElementById("fName").value.trim()
+            let FnameTwo = fname.slice(0, 2)
+
+            let lName = document.getElementById("lName").value.trim()
+            let lNameTwo = lName.slice(-2)
+
+            let mobileNo = document.getElementById("Mobile").value.trim()
+            let mobileNoFour = mobileNo.slice(-4)
+
+            document.getElementById("uniquePass").innerText = `${todayDate}-${FnameTwo}-${lNameTwo}-${mobileNoFour}`
+        }
+        var isCountEnabled = false
+        function onEnableCount() {
+            isCountEnabled = true
+            alert("Count enabled")
+
+        }
+        var count = 0
+        function onRecordCount() {
+            if (isCountEnabled == true) {
+                // debugger
+                count = count + 1
+                document.getElementById("countDisplay").style.display = "inline";
+                document.getElementById("countResult").innerText = count
+            } else {
+                alert("Count not enabled")
+            }
+
+        }
+        function getFullAddress() {
+            let plotNo = document.getElementById("plotNo").value
+            let city = document.getElementById("city").value
+            let State = document.getElementById("State").value
+            let Pin = document.getElementById("Pin").value
+
+
+            document.getElementById("result22").innerText = `${plotNo} , ${city} , ${State} - ${Pin}`
+
+        }
+
+        function showAlert(buttonName) {
+            alert(buttonName + " clicked!");
+        }
+        function onAddition() {
+            debugger
+            let value1 = Number(document.getElementById("num11").value)
+            let value2 = Number(document.getElementById("num22").value)
+            document.getElementById("result111").value = value1 + value2
+
+        }
+        function onSubtraction() {
+            let value1 = Number(document.getElementById("num11").value)
+            let value2 = Number(document.getElementById("num22").value)
+            document.getElementById("result111").value = value1 - value2
+
+        }
+        function onMultiplication() {
+            let value1 = Number(document.getElementById("num11").value)
+            let value2 = Number(document.getElementById("num22").value)
+            document.getElementById("result111").value = value1 * value2
+
+        }
+        function onDivision() {
+            let value1 = Number(document.getElementById("num11").value)
+            let value2 = Number(document.getElementById("num22").value)
+            document.getElementById("result111").value = value1 / value2
+
+        }
+        function onselectedFriut() {
+            var selectedFruit = document.getElementById("fruits").value
+            document.getElementById("result1").innerText = selectedFruit
+            document.getElementById("result1").style.color = "red"
+        }
+        function onKeydown() {
+            alert("You have pressed a key inside text input!")
+        }
+        function onMulti() {
+            var num1 = Number(document.getElementById("num1").value)
+            var num2 = Number(document.getElementById("num2").value)
+            document.getElementById("result").value = num1 * num2
+        }
+
+        function onClickMe() {
+            // debugger
+            alert("Hello Javascript")
+        }
+    </script>
+
+</body>
+
+</html>
