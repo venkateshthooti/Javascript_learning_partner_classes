@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control">
+        </div>
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control">
+        </div>
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control">
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control" name="empName">
+        </div>
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control" name="empName">
+        </div>
+        <div class="col-3">
+            <input type="text" id="txtName" class="form-control">
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <button onclick="readText()">Read text</button>
+        </div>
+        <div class="col-3">
+            <button onclick="addBoarderColor()">Add Boarder Color</button>
+        </div>
+        <div class="col-3">
+            <button onclick="otherMethods()">other</button>
+        </div>
+    </div>
+
+    <script>
+        function readText() {
+            const value = document.getElementById("txtName").value
+            alert(value)
+        }
+        function addBoarderColor() {
+            debugger
+            const elements = document.getElementsByClassName("form-control")
+
+            //  for (let index = 0; index < elements.length; index++) {
+            //     document.getElementsByClassName("form-control")[index].style.borderColor = "red";    
+            //  }
+            for (let element of elements) {
+                console.log(element);
+
+                element.style.borderColor = "red";
+            }
+        }
+        function otherMethods() {
+            debugger
+            let name = document.getElementsByName("empName")
+            console.log(name);
+
+            let tagName = document.getElementsByTagName("button")
+            console.log(tagName);
+        }
+
+        
+        function querySelector() {
+            let byID = document.querySelector("#txtName")
+            console.log(byID);
+
+            let byClassName = document.querySelector(".form-control")
+            console.log(byClassName);
+
+            let byTagName = document.querySelector("button")
+            console.log(byTagName);
+            let byQueryAll = document.querySelectorAll("button")
+            console.log(byQueryAll);
+        }
+
+        querySelector()
+
+    </script>
+
+</body>
+
+</html>
