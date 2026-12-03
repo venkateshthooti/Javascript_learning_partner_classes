@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 1 </h3>
+                <ul>
+                    <li>
+                        Create a dropdown with some options of fruits
+                    </li>
+
+                    <li>
+                        Read selected fruit store it in a variable and print value in console.
+                    </li>
+                </ul>
+
+                <select name="" id="fruits" class="form-control" onchange="onFruitreChange()">
+                    <option value="" disabled selected>select a fruit</option>
+                    <option value="Mango">Mango</option>
+                    <option value="banana">banana</option>
+                    <option value="orange">orange</option>
+                    <option value="Apple">Apple</option>
+                </select>
+                <p id="selectedfruit"></p>
+            </div>
+        </div>
+
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 2</h3>
+                <ul>
+                    <li>
+                        Create a one textbox and provide value and id to it.
+                    </li>
+                    <li>
+                        Give the by default value to that textbox
+                    </li>
+                    <li>
+                        Read the value of the textbox by using getElementById and display value in alert box.
+                    </li>
+                </ul>
+
+                <input type="text" id="inputValue" value="venkatesh">
+                <p id="defaultInputValue"></p>
+            </div>
+        </div>
+
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 3</h3>
+                <ul>
+                    <li>
+                        Create 2 radio buttons with same name ="gender" value will be Male & female
+                    </li>
+                    <li>
+                        Read selected value and print it in console.
+                    </li>
+                    <li>
+                        Try in to write it in console directly rather than in script section
+                    </li>
+                </ul>
+
+                <input type="radio" id="male" value="male" name="gender" onchange="console.log(this.value);"> Male
+                <input type="radio" id="female" value="female" name="gender" onchange="console.log(this.value);"> Male
+                <p id=""></p>
+            </div>
+        </div>
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 4</h3>
+                <ul>
+                    <li>
+                        Create a one dropdown for sports and create one textbox.
+                    </li>
+                    <li>
+                        Give default values for both.
+                    </li>
+                    <li>
+                        Give same class name for dropdown and textbox
+                    </li>
+                    <li>
+                        And First stored the dropdown selected value in console and textbox value in alert.
+                    </li>
+
+                </ul>
+                <select name="" id="" class=" ddTextValue form-control" onchange="onChangeDDValue()" value="cricekt">
+                    <option value="cricekt">cricekt</option>
+                    <option value="football">football</option>
+                    <option value="hockey">hockey</option>
+                </select>
+                <input type="text" class="ddTextValue form-control" value="football">
+            </div>
+        </div>
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 5</h3>
+                <ul>
+                    <li>
+                        Create a one span and provide id.
+                    </li>
+                    <li>
+                        Write the anything under the span
+                    </li>
+                    <li>
+                        Read the value of the span by using getElementById and display that in confirm popup.
+                    </li>
+                </ul>
+
+
+                <span id="span1"> I am span tag </span>
+
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <hr>
+    ------------Adavance Tasks----------
+    <div class="row">
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 1 and 2
+                </h3>
+                <ul>
+                    <li>
+                        Create 3 Array of object to store State, district, city
+                    </li>
+                    <li>
+                        We need to create array of object like from city also I should get to know district and
+                        state also.
+                    </li>
+                    <li>
+                        Ex: state obj {stateId:1,stateName: ''}
+                        - like this you need to create district and city array also.
+                    </li>
+                    <li>
+                        By Using Array created with (⬅️Task 1) we need to create three dropdown.
+                        The options will be dynamic as per array.
+                        But on State change we need to display district of that state and on disctirct change we need to
+                        display Cities of that District.
+                    </li>
+
+                </ul>
+                <h3 class="mb-4">Location Details</h3>
+
+                <!-- State Dropdown -->
+                <div class="mb-3">
+                    <label class="form-label">Select State</label>
+                    <select id="state" class="form-control">
+                        <option value="">Select State</option>
+                        <option value="1">Telangana</option>
+                        <option value="2">Karnataka</option>
+                        <option value="3">Maharashtra</option>
+                    </select>
+                </div>
+
+                <!-- District Dropdown -->
+                <div class="mb-3">
+                    <label class="form-label">Select District</label>
+                    <select id="district" class="form-control">
+                        <option value="">Select District</option>
+                    </select>
+                </div>
+
+                <!-- City Dropdown -->
+                <div class="mb-3">
+                    <label class="form-label">Select City</label>
+                    <select id="city" class="form-control">
+                        <option value="">Select City</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="getLocationDetails()">
+                    Get Location Details
+                </button>
+
+                <p id="result" class="mt-3"></p>
+
+
+            </div>
+        </div>
+
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 3</h3>
+                <ul>
+                    <li>
+                        We need to create object to store employee details.
+                    </li>
+                    <li>
+                        Employee Basic details at parent level, contact details going to be multple.
+                    </li>
+                    <li>
+                        Employee current address and permanent address should be inner object.
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // TASK 3
+        let employee = {
+            // Employee Basic Details (Parent Level)
+            employeeId: 101,
+            employeeName: "Venkatesh",
+            emailId: "venkatesh@gmail.com",
+            gender: "Male",
+            department: "IT",
+            designation: "Angular Developer",
+            salary: 45000,
+
+            // Multiple Contact Details
+            contactDetails: [
+                {
+                    contactType: "Personal",
+                    contactNo: "9876543210"
+                },
+                {
+                    contactType: "Office",
+                    contactNo: "9123456780"
+                },
+                {
+                    contactType: "Emergency",
+                    contactNo: "9988776655"
+                }
+            ],
+
+            // Current Address (Inner Object)
+            currentAddress: {
+                houseNo: "H.No 12-3",
+                street: "Madhapur",
+                city: "Hyderabad",
+                district: "Hyderabad",
+                state: "Telangana",
+                pincode: "500081"
+            },
+
+            // Permanent Address (Inner Object)
+            permanentAddress: {
+                houseNo: "H.No 4-5",
+                street: "Hanamkonda",
+                city: "Hanamkonda",
+                district: "Warangal",
+                state: "Telangana",
+                pincode: "506001"
+            }
+        };
+
+        console.log(employee);
+
+
+
+        // TASK 1 AND 2
+
+
+
+        let stateList = [
+            { stateId: 1, stateName: "Telangana" },
+            { stateId: 2, stateName: "Karnataka" },
+            { stateId: 3, stateName: "Maharashtra" }
+        ];
+        let districtList = [
+            { districtId: 101, districtName: "Mancherial", stateId: 1 },
+            { districtId: 102, districtName: "Warangal", stateId: 1 },
+            { districtId: 201, districtName: "Bengaluru Urban district", stateId: 2 },
+            { districtId: 301, districtName: "Pune district", stateId: 3 }
+        ];
+        let cityList = [
+            { cityId: 1001, cityName: "Gadderagadi", districtId: 101 },
+            { cityId: 1002, cityName: "RKP", districtId: 101 },
+            { cityId: 1003, cityName: "Hanmakonda", districtId: 102 },
+            { cityId: 2001, cityName: "Bengaluru city", districtId: 201 },
+            { cityId: 3001, cityName: "Pune city", districtId: 301 }
+        ];
+        // Get HTML elements
+        let stateDropdown = document.getElementById("state");
+        let districtDropdown = document.getElementById("district");
+        let cityDropdown = document.getElementById("city");
+
+        // 4. State Change Event
+        stateDropdown.addEventListener("change", function () {
+
+            let selectedStateId = Number(this.value);
+
+            // Filter districts based on stateId
+            let filteredDistricts = districtList.filter(
+                district => district.stateId === selectedStateId
+            );
+
+            districtDropdown.innerHTML = '<option value="">Select District</option>';
+            cityDropdown.innerHTML = '<option value="">Select City</option>';
+
+            filteredDistricts.forEach(district => {
+                districtDropdown.innerHTML +=
+                    `<option value="${district.districtId}">${district.districtName}</option>`;
+            });
+
+        });
+
+        // 5. District Change Event
+        districtDropdown.addEventListener("change", function () {
+
+            let selectedDistrictId = Number(this.value);
+
+            // Filter cities based on districtId
+            let filteredCities = cityList.filter(
+                city => city.districtId === selectedDistrictId
+            );
+
+            cityDropdown.innerHTML = '<option value="">Select City</option>';
+
+            filteredCities.forEach(city => {
+                cityDropdown.innerHTML +=
+                    `<option value="${city.cityId}">${city.cityName}</option>`;
+            });
+
+        });
+
+        // 6. Get Selected City, District and State
+        function getLocationDetails() {
+
+            let selectedCityId = Number(cityDropdown.value);
+
+            let selectedCity = cityList.find(
+                city => city.cityId === selectedCityId
+            );
+
+            if (!selectedCity) {
+                alert("Please select a city");
+                return;
+            }
+
+            let selectedDistrict = districtList.find(
+                district => district.districtId === selectedCity.districtId
+            );
+
+            let selectedState = stateList.find(
+                state => state.stateId === selectedDistrict.stateId
+            );
+
+            console.log("City:", selectedCity.cityName);
+            console.log("District:", selectedDistrict.districtName);
+            console.log("State:", selectedState.stateName);
+
+            document.getElementById("result").innerHTML =
+                `State: ${selectedState.stateName}<br>
+                 District: ${selectedDistrict.districtName}<br>
+                 City: ${selectedCity.cityName}`;
+        }
+
+
+        readSpanValue()
+        function readSpanValue() {
+            let spanvalue = document.getElementById("span1").innerText
+            confirm("span tag value : " + spanvalue);
+
+
+        }
+        function onChangeDDValue() {
+            let arrayTags = document.getElementsByClassName("ddTextValue")
+            debugger
+            for (let index = 0; index < arrayTags.length; index++) {
+                const element = arrayTags[index];
+                if (index == 0) {
+                    console.log(element.value);
+                } else {
+                    alert(element.value);
+                }
+            }
+        }
+
+        function onFruitreChange() {
+            debugger
+            let selectedFruit = document.getElementById("fruits").value
+            document.getElementById("selectedfruit").innerText = selectedFruit
+        }
+
+        onInputValue()
+        function onInputValue() {
+            let inputValue = document.getElementById("inputValue").value
+            document.getElementById("defaultInputValue").innerText = inputValue
+            // alert(inputValue)
+
+        }
+    </script>
+
+</body>
+
+</html>
