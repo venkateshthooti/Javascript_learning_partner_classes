@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="row">
+
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 1 - Dynamic Background Color
+                </h3>
+                <ul>
+                    <li>
+                        Create a Div add id to that div.
+                    </li>
+                    <li>
+                        create 2 buttons - with text Red and Yellow
+                    </li>
+                    <li>
+                        on click of buttons add respective Red and Yellow background color to Created Div
+                    </li>
+                </ul>
+                <div style="width: 200px; height: 100px; border: 1px solid black;" id="div1">
+
+                </div>
+                <button class="btn bg-danger" onclick="onRedColor()"> danger</button>
+                <button class="btn bg-warning" onclick="onYellowColor()"> yellow</button>
+            </div>
+        </div>
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 2 - div with
+                    dynamic css
+                </h3>
+                <ul>
+                    <li>
+                        Create a Div add id to that div.
+                    </li>
+                    <li>
+                        create textbox for height, width, color, background color, font-size, border-radius
+                    </li>
+                    <li>
+                        creat a button with text Add Css read value from textboxs and add it to div
+                    </li>
+                    <li>
+                        Read value from textboxs and add it to div
+                    </li>
+                </ul>
+                <div style="width: 200px; height: 100px; border: 1px solid black;" id="div22">
+                    Div Task 2
+                </div>
+                <input type="text" id="height" class="form-control" placeholder="height">
+                <input type="text" id="width" class="form-control" placeholder="width">
+                <input type="color" id="color" class="form-control">
+                <input type="color" id="bgColor" class="form-control">
+                <input type="text" id="fontSize" class="form-control" placeholder="Font-size">
+                <input type="text" id="borderradius" class="form-control" placeholder="Border-radius">
+
+                <button class="btn bg-warning" onclick="onApplyCss()">Add css</button>
+            </div>
+        </div>
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 3 - change Font-color on mouseHover
+                </h3>
+                <ul>
+                    <li>
+                        create a paragraph with some text
+                    </li>
+                    <li>
+                        if user hover mouse on paragraph add red color to p tag
+                    </li>
+                    <li>
+                        if user remove mouse from paragraph add black color to p tag
+                    </li>
+
+                </ul>
+                <p id="targetText" onmouseenter="onAddColor()" onmouseleave="onRemoveColor()">This is Demo Paragraph
+                    text which will demonstrate onmouseenter and onmouseleave event functionality
+                </p>
+            </div>
+        </div>
+        <div class="col-4 card bg-light h-100">
+            <div class="card-body">
+                <h3 class="text-primary">Task 4 - boostrap Progress Bar
+                </h3>
+                <ul>
+                    <li>
+                        Create Bootstrap progress bar
+                    </li>
+                    <li>
+                        create a textbox if user enter % value progress bar shoud be dyanmic
+                    </li>
+                    <li>
+                        use onKeyDown event on texbox
+                        progress Bar - Bootsrap
+                    </li>
+
+                </ul>
+                <div class="progress">
+                    <div class="progress-bar" id="slider" style="width: 0%">0%</div>
+                </div>
+                <label>Enter Percentage:</label>
+                <input type="text" name="" id="rangeValue" oninput="onSlider()" placeholder="Enter percentage (0-100)">
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        function onSlider() {
+            // debugger
+            let rangePercentage = document.getElementById("rangeValue").value
+            rangePercentage = Number(rangePercentage);
+
+            document.getElementById("slider").style.width = rangePercentage + "%";
+            document.getElementById("slider").style.backgroundColor = "red"
+
+
+            // Display percentage
+            document.getElementById("slider").innerText = rangePercentage + "%";
+        }
+        function onAddColor() {
+            document.getElementById("targetText").style.color = "red"
+        }
+        function onRemoveColor() {
+            document.getElementById("targetText").style.color = "green"
+        }
+
+        function onApplyCss() {
+            let div22 = document.getElementById("div22")
+
+            let height = document.getElementById("height").value
+            let width = document.getElementById("width").value
+            let color = document.getElementById("color").value
+            let bgColor = document.getElementById("bgColor").value
+            let fontSize = document.getElementById("fontSize").value
+            let borderradius = document.getElementById("borderradius").value
+
+            div22.style.height = height
+            div22.style.width = width
+            div22.style.color = color
+            div22.style.backgroundColor = bgColor
+            div22.style.fontSize = fontSize
+            div22.style.borderRadius = borderradius
+        }
+
+
+        function onRedColor() {
+            document.getElementById("div1").style.backgroundColor = "red"
+        }
+        function onYellowColor() {
+            document.getElementById("div1").style.backgroundColor = "yellow"
+        }
+    </script>
+
+
+
+</body>
+
+</html>
